@@ -1,843 +1,1243 @@
+
 <!DOCTYPE html>
 <html lang="en" class="dark">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>4Prestige Class Finder</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            iron: {
-              950: '#0a0b0e',
-              900: '#0f1014',
-              850: '#14161c',
-              800: '#16181f',
-              700: '#232631',
-              600: '#323646',
-            },
-            gold: {
-              300: '#f0d884',
-              400: '#e2c15a',
-              500: '#d4af37',
-              600: '#b38f24',
-            },
-            crimson: {
-              400: '#e04f42',
-              500: '#c4372b',
-              600: '#9e2a20',
-            }
-          },
-          fontFamily: {
-            display: ['Cinzel', 'Georgia', 'serif'],
-            sans: ['Inter', 'system-ui', 'sans-serif'],
-          }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0f1014">
+<title>4Prestige Class Finder</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        iron: {
+          950: '#0a0b0e',
+          900: '#0f1014',
+          850: '#14161c',
+          800: '#16181f',
+          700: '#232631',
+          600: '#323646'
+        },
+        gold: {
+          300: '#f0d884',
+          400: '#e2c15a',
+          500: '#d4af37',
+          600: '#b38f24'
+        },
+        crimson: {
+          400: '#e04f42',
+          500: '#c4372b',
+          600: '#9e2a20'
         }
-      }
-    };
-  </script>
-  <style>
-    body {
-      background-color: #0f1014;
-      background-image:
-        radial-gradient(ellipse 80% 50% at 50% -15%, rgba(196, 55, 43, 0.22), transparent 60%),
-        radial-gradient(ellipse 60% 40% at 85% 15%, rgba(212, 175, 55, 0.08), transparent 55%),
-        radial-gradient(circle at 15% 85%, rgba(196, 55, 43, 0.08), transparent 45%);
-      color: #e8e6e1;
-      font-family: 'Inter', system-ui, sans-serif;
-      min-height: 100vh;
-    }
-
-    .metallic-panel {
-      background: linear-gradient(180deg, rgba(25, 28, 36, 0.96) 0%, rgba(19, 21, 28, 0.98) 100%);
-      border: 1px solid rgba(212, 175, 55, 0.2);
-      box-shadow:
-        0 20px 50px rgba(0, 0, 0, 0.55),
-        inset 0 1px 0 rgba(255, 255, 255, 0.05);
-    }
-
-    .choice-card {
-      background: linear-gradient(180deg, #181a23 0%, #13151c 100%);
-      border: 1px solid #282c3a;
-      transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .choice-card:hover {
-      border-color: rgba(212, 175, 55, 0.65);
-      background: linear-gradient(180deg, #20222d 0%, #171922 100%);
-      box-shadow: 0 0 22px rgba(212, 175, 55, 0.14), 0 0 10px rgba(196, 55, 43, 0.16);
-      transform: translateY(-2px);
-    }
-
-    .choice-card.selected {
-      border-color: #d4af37;
-      background: linear-gradient(180deg, rgba(196, 55, 43, 0.22) 0%, rgba(22, 24, 31, 0.96) 100%);
-      box-shadow: 0 0 26px rgba(196, 55, 43, 0.32), inset 0 0 0 1px rgba(212, 175, 55, 0.45);
-    }
-
-    .btn-primary {
-      background: linear-gradient(135deg, #c4372b 0%, #98251c 100%);
-      border: 1px solid rgba(212, 175, 55, 0.5);
-      box-shadow: 0 6px 20px rgba(196, 55, 43, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.15);
-      transition: all 0.2s ease;
-    }
-
-    .btn-primary:hover {
-      background: linear-gradient(135deg, #d64235 0%, #ad2d22 100%);
-      border-color: #d4af37;
-      box-shadow: 0 8px 26px rgba(196, 55, 43, 0.5), 0 0 14px rgba(212, 175, 55, 0.2);
-      transform: translateY(-1px);
-    }
-
-    .btn-gold {
-      background: linear-gradient(135deg, rgba(212, 175, 55, 0.18) 0%, rgba(179, 143, 36, 0.1) 100%);
-      border: 1px solid rgba(212, 175, 55, 0.45);
-      transition: all 0.2s ease;
-    }
-
-    .btn-gold:hover {
-      background: linear-gradient(135deg, rgba(212, 175, 55, 0.28) 0%, rgba(179, 143, 36, 0.18) 100%);
-      border-color: #f0d884;
-      transform: translateY(-1px);
-    }
-
-    .fade-in {
-      animation: fadeSlideUp 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-
-    @keyframes fadeSlideUp {
-      from {
-        opacity: 0;
-        transform: translateY(10px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
+      },
+      fontFamily: {
+        display: ['Cinzel', 'Georgia', 'serif'],
+        sans: ['Inter', 'system-ui', 'sans-serif']
       }
     }
+  }
+};
+</script>
 
-    .bar-fill {
-      transition: width 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-  </style>
+<style>
+body {
+  background: #0f1014;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -15%, rgba(196,55,43,.22), transparent 60%),
+    radial-gradient(ellipse 60% 40% at 85% 15%, rgba(212,175,55,.08), transparent 55%);
+  color: #e8e6e1;
+  font-family: Inter, system-ui, sans-serif;
+  min-height: 100vh;
+}
+
+.metallic-panel {
+  background: linear-gradient(180deg, rgba(25,28,36,.96), rgba(19,21,28,.98));
+  border: 1px solid rgba(212,175,55,.2);
+  box-shadow: 0 20px 50px #0008, inset 0 1px 0 #ffffff0d;
+}
+
+.choice-card, .mode-card {
+  background: linear-gradient(180deg, #181a23, #13151c);
+  border: 1px solid #282c3a;
+  transition: all .2s;
+}
+
+.choice-card:hover, .mode-card:hover {
+  border-color: #d4af37a6;
+  background: linear-gradient(180deg, #20222d, #171922);
+  box-shadow: 0 0 22px #d4af3724;
+  transform: translateY(-2px);
+}
+
+.choice-card.selected, .mode-card.selected {
+  border-color: #d4af37;
+  background: linear-gradient(180deg, #c4372b38, #16181f);
+  box-shadow: 0 0 22px #c4372b35, inset 0 0 0 1px #d4af3773;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #c4372b, #98251c);
+  border: 1px solid #d4af3780;
+  box-shadow: 0 6px 20px #c4372b59, inset 0 1px 0 #ffffff26;
+  transition: all .2s;
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, #d64235, #ad2d22);
+  border-color: #d4af37;
+  transform: translateY(-1px);
+}
+
+.btn-gold {
+  background: linear-gradient(135deg, #d4af372e, #b38f241a);
+  border: 1px solid #d4af3773;
+  transition: all .2s;
+}
+
+.btn-gold:hover {
+  background: linear-gradient(135deg, #d4af3747, #b38f242e);
+  border-color: #f0d884;
+}
+
+.fade-in {
+  animation: fadeSlideUp .32s cubic-bezier(.22,1,.36,1) forwards;
+}
+
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.bar-fill {
+  transition: width .7s cubic-bezier(.22,1,.36,1);
+}
+
+button:focus-visible {
+  outline: 2px solid #f0d884;
+  outline-offset: 3px;
+}
+</style>
 </head>
+
 <body class="flex flex-col items-center justify-between px-4 py-6 sm:py-10">
-  <!-- Main Container -->
-  <div class="w-full max-w-3xl flex-1 flex flex-col">
-    <!-- Top Header -->
-    <header class="flex items-center justify-between mb-6 px-1">
-      <button id="brandResetBtn" type="button" class="flex items-center gap-3 text-left group focus:outline-none">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-crimson-500 to-crimson-600 border border-gold-500/60 flex items-center justify-center shadow-lg shadow-crimson-500/20 group-hover:scale-105 transition">
-          <!-- Shield / Sword Crest SVG -->
-          <svg class="w-5 h-5 text-gold-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z"/>
-            <path d="M12 7v10"/>
-            <path d="M8 11h8"/>
-          </svg>
-        </div>
-        <div>
-          <p class="text-[11px] uppercase tracking-[0.22em] text-gold-400 font-semibold leading-none mb-1">4Prestige • 4Story</p>
-          <h1 class="font-display text-lg sm:text-xl font-bold text-white tracking-wide leading-none">Class Finder</h1>
-        </div>
+
+<div class="w-full max-w-3xl flex-1 flex flex-col">
+
+  <header class="flex items-center justify-between mb-6 px-1 gap-3">
+    <button id="brandResetBtn" class="flex items-center gap-3 text-left group" type="button">
+      <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-crimson-500 to-crimson-600 border border-gold-500/60 flex items-center justify-center shadow-lg shadow-crimson-500/20">
+        <span class="font-display text-gold-300 text-xl font-bold">4P</span>
+      </div>
+      <div>
+        <p class="text-[11px] uppercase tracking-[0.22em] text-gold-400 font-semibold leading-none mb-1">4Prestige • 4Story</p>
+        <h1 class="font-display text-lg sm:text-xl font-bold text-white tracking-wide">Class Finder</h1>
+      </div>
+    </button>
+
+    <button id="openBrowseBtn" type="button" class="btn-gold px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium text-gold-300">
+      Browse All 6 Classes
+    </button>
+  </header>
+
+  <main class="metallic-panel rounded-2xl p-5 sm:p-8 flex-1 flex flex-col justify-center relative overflow-hidden">
+
+    <div class="pointer-events-none absolute top-0 left-0 w-16 h-16 border-t-2 border-l-2 border-gold-500/35 rounded-tl-2xl"></div>
+    <div class="pointer-events-none absolute top-0 right-0 w-16 h-16 border-t-2 border-r-2 border-gold-500/35 rounded-tr-2xl"></div>
+    <div class="pointer-events-none absolute bottom-0 left-0 w-16 h-16 border-b-2 border-l-2 border-crimson-500/30 rounded-bl-2xl"></div>
+    <div class="pointer-events-none absolute bottom-0 right-0 w-16 h-16 border-b-2 border-r-2 border-crimson-500/30 rounded-br-2xl"></div>
+
+    <!-- START SCREEN -->
+    <section id="startScreen" class="text-center py-3 sm:py-6 relative">
+
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-crimson-500/15 border border-crimson-500/40 text-crimson-400 text-xs font-semibold tracking-wider uppercase mb-5">
+        No Right or Wrong Answers
+      </div>
+
+      <h2 class="font-display text-3xl sm:text-4xl font-bold text-white tracking-wide mb-4">
+        Find Your <span class="text-gold-400">4Prestige</span> Main
+      </h2>
+
+      <p class="text-zinc-300 text-sm sm:text-base max-w-xl mx-auto leading-relaxed mb-7">
+        Discover which of the six classic 4Story classes best fits the way you like to fight, farm, survive and play with others. Choose how detailed you want your recommendation to be.
+      </p>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-2xl mx-auto mb-6 text-left">
+
+        <button type="button" data-mode="short" class="mode-card rounded-xl p-4 text-left">
+          <div class="text-white font-semibold">Short</div>
+          <div class="font-display text-3xl text-gold-300 font-bold mt-2">5</div>
+          <div class="text-xs text-zinc-400">questions · ~1 min</div>
+          <p class="text-xs text-zinc-400 mt-3 leading-relaxed">A quick overview of your core playstyle.</p>
+        </button>
+
+        <button type="button" data-mode="medium" class="mode-card selected rounded-xl p-4 text-left">
+          <div class="flex items-center justify-between">
+            <span class="text-white font-semibold">Medium</span>
+            <span class="text-[10px] uppercase tracking-wider text-gold-400">Recommended</span>
+          </div>
+          <div class="font-display text-3xl text-gold-300 font-bold mt-2">10</div>
+          <div class="text-xs text-zinc-400">questions · ~3 min</div>
+          <p class="text-xs text-zinc-400 mt-3 leading-relaxed">A balanced look at combat, PvP and PvE.</p>
+        </button>
+
+        <button type="button" data-mode="long" class="mode-card rounded-xl p-4 text-left">
+          <div class="text-white font-semibold">Long</div>
+          <div class="font-display text-3xl text-gold-300 font-bold mt-2">15</div>
+          <div class="text-xs text-zinc-400">questions · ~5 min</div>
+          <p class="text-xs text-zinc-400 mt-3 leading-relaxed">The most detailed class compatibility breakdown.</p>
+        </button>
+
+      </div>
+
+      <button id="startQuizBtn" type="button" class="btn-primary w-full sm:w-auto px-8 py-3.5 rounded-xl font-semibold text-white text-sm sm:text-base">
+        Start Medium Quiz →
       </button>
 
-      <button id="openBrowseBtn" type="button" class="btn-gold px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium text-gold-300 flex items-center gap-2">
-        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="3" y="3" width="7" height="7" rx="1"/>
-          <rect x="14" y="3" width="7" height="7" rx="1"/>
-          <rect x="14" y="14" width="7" height="7" rx="1"/>
-          <rect x="3" y="14" width="7" height="7" rx="1"/>
-        </svg>
-        <span>Browse All 6 Classes</span>
-      </button>
-    </header>
+      <p class="text-xs text-zinc-500 mt-6">
+        During the quiz, press <span class="text-zinc-300 font-semibold">1–6</span> or
+        <span class="text-zinc-300 font-semibold">A–F</span> to select an answer.
+      </p>
 
-    <!-- Dynamic App Card -->
-    <main class="metallic-panel rounded-2xl p-5 sm:p-8 flex-1 flex flex-col justify-center relative overflow-hidden">
-      <!-- Decorative corner accents -->
-      <div class="pointer-events-none absolute top-0 left-0 w-16 h-16 border-t-2 border-l-2 border-gold-500/35 rounded-tl-2xl"></div>
-      <div class="pointer-events-none absolute top-0 right-0 w-16 h-16 border-t-2 border-r-2 border-gold-500/35 rounded-tr-2xl"></div>
-      <div class="pointer-events-none absolute bottom-0 left-0 w-16 h-16 border-b-2 border-l-2 border-crimson-500/30 rounded-bl-2xl"></div>
-      <div class="pointer-events-none absolute bottom-0 right-0 w-16 h-16 border-b-2 border-r-2 border-crimson-500/30 rounded-br-2xl"></div>
+      <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 max-w-xl mx-auto mt-7" id="startClassBadges"></div>
 
-      <!-- Screen 1: Start Screen -->
-      <section id="startScreen" class="fade-in text-center py-4 sm:py-8">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-crimson-500/15 border border-crimson-500/40 text-crimson-400 text-xs font-semibold tracking-wider uppercase mb-5">
-          <span>No Right or Wrong Answers</span>
+    </section>
+
+    <!-- QUIZ SCREEN -->
+    <section id="quizScreen" class="hidden relative">
+
+      <div class="mb-6">
+        <div class="flex items-center justify-between text-xs sm:text-sm mb-2 gap-3">
+          <span id="questionCounter" class="text-gold-400 font-semibold tracking-wider uppercase"></span>
+          <span id="progressPercent" class="text-zinc-400 font-medium"></span>
         </div>
 
-        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white tracking-wide mb-4">
-          Find Your <span class="text-gold-400">4Prestige</span> Main
-        </h2>
+        <div class="w-full h-2 bg-iron-950 rounded-full overflow-hidden border border-iron-700">
+          <div id="progressBar" class="h-full bg-gradient-to-r from-crimson-500 via-crimson-400 to-gold-500 rounded-full bar-fill" style="width:0%"></div>
+        </div>
+      </div>
 
-        <p class="text-zinc-300 text-sm sm:text-base max-w-xl mx-auto leading-relaxed mb-8">
-          Answer 5 quick questions about how you like to fight in wars, duel in the Playground, farm, and survive Battle Royale. Every answer scores toward the 6 classic 4Story classes to reveal your best match.
-        </p>
-
-        <!-- 6 Class Preview Pills -->
-        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 max-w-xl mx-auto mb-9" id="startClassBadges"></div>
-
-        <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
-          <button id="startQuizBtn" type="button" class="btn-primary w-full sm:w-auto px-8 py-3.5 rounded-xl font-semibold text-white text-sm sm:text-base flex items-center justify-center gap-2">
-            <span>Start Class Quiz</span>
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M5 12h14"/>
-              <path d="M12 5l7 7-7 7"/>
-            </svg>
-          </button>
+      <div id="questionBlock" class="fade-in">
+        <div class="flex items-center justify-between gap-3 mb-3">
+          <span id="questionCategory" class="text-[10px] uppercase tracking-[.2em] text-zinc-500 font-semibold"></span>
+          <span class="text-[10px] text-zinc-500">Choose what appeals to you</span>
         </div>
 
-        <p class="text-xs text-zinc-500 mt-6">
-          Tip: You can also press keys <span class="text-zinc-300 font-semibold">1–6</span> or <span class="text-zinc-300 font-semibold">A–F</span> to pick an answer quickly.
-        </p>
-      </section>
+        <h2 id="questionText" class="font-display text-xl sm:text-2xl font-bold text-white leading-snug mb-6"></h2>
 
-      <!-- Screen 2: Quiz Screen -->
-      <section id="quizScreen" class="hidden">
-        <!-- Progress Header -->
-        <div class="mb-6">
-          <div class="flex items-center justify-between text-xs sm:text-sm mb-2">
-            <span id="questionCounter" class="text-gold-400 font-semibold tracking-wider uppercase">Question 1 of 5</span>
-            <span id="progressPercent" class="text-zinc-400 font-medium">20%</span>
-          </div>
-          <div class="w-full h-2 bg-iron-950 rounded-full overflow-hidden border border-iron-700">
-            <div id="progressBar" class="h-full bg-gradient-to-r from-crimson-500 via-crimson-400 to-gold-500 rounded-full bar-fill" style="width: 20%"></div>
-          </div>
-        </div>
+        <div id="choicesGrid" class="grid grid-cols-1 gap-3 mb-7"></div>
+      </div>
 
-        <!-- Question Text -->
-        <div id="questionBlock" class="fade-in">
-          <h2 id="questionText" class="font-display text-xl sm:text-2xl font-bold text-white leading-snug mb-6"></h2>
+      <div class="flex items-center justify-between pt-4 border-t border-iron-700/80">
+        <button id="backBtn" type="button" class="px-4 py-2.5 rounded-xl bg-iron-800 hover:bg-iron-700 border border-iron-600 text-zinc-300 hover:text-white text-sm font-medium transition disabled:opacity-40 disabled:cursor-not-allowed">
+          ← Back
+        </button>
 
-          <!-- Answer Cards Grid -->
-          <div id="choicesGrid" class="grid grid-cols-1 gap-3 mb-7"></div>
-        </div>
-
-        <!-- Navigation Footer -->
-        <div class="flex items-center justify-between pt-4 border-t border-iron-700/80">
-          <button id="backBtn" type="button" class="px-4 py-2.5 rounded-xl bg-iron-800 hover:bg-iron-700 border border-iron-600 text-zinc-300 hover:text-white text-sm font-medium flex items-center gap-2 transition disabled:opacity-40 disabled:cursor-not-allowed">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M19 12H5"/>
-              <path d="M12 19l-7-7 7-7"/>
-            </svg>
-            <span>Back</span>
-          </button>
-
-          <button id="nextBtn" type="button" class="btn-primary px-6 py-2.5 rounded-xl text-white text-sm font-semibold flex items-center gap-2 disabled:opacity-40 disabled:pointer-events-none">
-            <span id="nextBtnLabel">Next</span>
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M5 12h14"/>
-              <path d="M12 5l7 7-7 7"/>
-            </svg>
-          </button>
-        </div>
-      </section>
-
-      <!-- Screen 3: Results Screen -->
-      <section id="resultsScreen" class="hidden fade-in">
-        <div class="text-center mb-6">
-          <div id="tieBadge" class="hidden inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gold-500/15 border border-gold-500/50 text-gold-300 text-xs font-semibold uppercase tracking-wider mb-3">
-            <span>Close Tie Detected</span>
-          </div>
-          <p class="text-xs uppercase tracking-[0.2em] text-zinc-400 font-semibold mb-1">Your Best Match</p>
-          <div id="resultIconWrap" class="w-16 h-16 mx-auto my-3 rounded-2xl bg-gradient-to-br from-crimson-500/30 to-iron-800 border border-gold-500/60 flex items-center justify-center shadow-lg shadow-crimson-500/20"></div>
-          <h2 id="resultClassName" class="font-display text-3xl sm:text-4xl font-bold text-white tracking-wide"></h2>
-          <p id="resultTagline" class="text-gold-400 font-semibold text-sm sm:text-base mt-1"></p>
-        </div>
-
-        <!-- Summary & Strengths Card -->
-        <div class="bg-iron-900/90 border border-iron-700 rounded-xl p-4 sm:p-5 mb-6">
-          <p id="resultSummary" class="text-zinc-300 text-sm sm:text-base leading-relaxed mb-4"></p>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="resultStrengths"></div>
-        </div>
-
-        <!-- Breakdown Chart -->
-        <div class="bg-iron-900/90 border border-iron-700 rounded-xl p-4 sm:p-5 mb-6">
-          <div class="flex items-center justify-between mb-4">
-            <h3 class="text-xs uppercase tracking-[0.18em] text-gold-400 font-semibold">All 6 Class Match Breakdown</h3>
-            <span id="runnerUpLabel" class="text-xs text-zinc-400"></span>
-          </div>
-          <div id="breakdownBars" class="space-y-3"></div>
-        </div>
-
-        <!-- Action Buttons -->
-        <div class="flex flex-col sm:flex-row gap-3">
-          <button id="copyDiscordBtn" type="button" class="btn-primary flex-1 px-5 py-3 rounded-xl text-white text-sm font-semibold flex items-center justify-center gap-2">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
-              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
-            </svg>
-            <span>Copy Result for Discord</span>
-          </button>
-
-          <button id="retakeBtn" type="button" class="btn-gold px-5 py-3 rounded-xl text-gold-300 text-sm font-semibold flex items-center justify-center gap-2">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
-              <path d="M3 3v5h5"/>
-            </svg>
-            <span>Retake Quiz</span>
-          </button>
-        </div>
-      </section>
-    </main>
-
-    <!-- Footer -->
-    <footer class="mt-5 text-center text-xs text-zinc-500">
-      <span>4Prestige • Unofficial Playstyle Guide • Level 90 Cap • +24 Max Upgrade</span>
-    </footer>
-  </div>
-
-  <!-- Browse All 6 Classes Modal -->
-  <div id="browseModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
-    <div class="metallic-panel rounded-2xl w-full max-w-4xl max-h-[88vh] flex flex-col overflow-hidden fade-in">
-      <div class="flex items-center justify-between px-5 sm:px-6 py-4 border-b border-iron-700">
-        <div>
-          <p class="text-[11px] uppercase tracking-[0.2em] text-gold-400 font-semibold">Quick Reference</p>
-          <h3 class="font-display text-lg sm:text-xl font-bold text-white">All 6 4Story Classes</h3>
-        </div>
-        <button id="closeBrowseBtn" type="button" class="w-9 h-9 rounded-lg bg-iron-800 hover:bg-iron-700 border border-iron-600 text-zinc-300 hover:text-white flex items-center justify-center transition">
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="18" y1="6" x2="6" y2="18"/>
-            <line x1="6" y1="6" x2="18" y2="18"/>
-          </svg>
+        <button id="nextBtn" type="button" class="btn-primary px-6 py-2.5 rounded-xl text-white text-sm font-semibold disabled:opacity-40 disabled:pointer-events-none" disabled>
+          Next →
         </button>
       </div>
-      <div id="browseGrid" class="p-5 sm:p-6 overflow-y-auto grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+
+    </section>
+
+    <!-- RESULTS SCREEN -->
+    <section id="resultsScreen" class="hidden relative">
+
+      <div class="text-center mb-6">
+        <div id="tieBadge" class="hidden inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gold-500/15 border border-gold-500/50 text-gold-300 text-xs font-semibold uppercase tracking-wider mb-3"></div>
+
+        <p class="text-xs uppercase tracking-[0.2em] text-zinc-400 font-semibold mb-1">Your Best Match</p>
+
+        <div id="resultIconWrap" class="w-16 h-16 mx-auto my-3 rounded-2xl bg-gradient-to-br from-crimson-500/30 to-iron-800 border border-gold-500/60 flex items-center justify-center shadow-lg shadow-crimson-500/20"></div>
+
+        <h2 id="resultClassName" class="font-display text-3xl sm:text-4xl font-bold text-white tracking-wide"></h2>
+        <p id="resultTagline" class="text-gold-400 font-semibold text-sm sm:text-base mt-1"></p>
+        <p id="resultModeLabel" class="text-xs text-zinc-500 mt-2"></p>
+      </div>
+
+      <div class="bg-iron-900/90 border border-iron-700 rounded-xl p-4 sm:p-5 mb-5">
+        <p id="resultSummary" class="text-zinc-300 text-sm sm:text-base leading-relaxed mb-4"></p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="resultStrengths"></div>
+      </div>
+
+      <div class="bg-iron-900/90 border border-iron-700 rounded-xl p-4 sm:p-5 mb-5">
+        <div class="flex items-center justify-between mb-4 gap-3">
+          <h3 class="text-xs uppercase tracking-[0.18em] text-gold-400 font-semibold">Class Compatibility</h3>
+          <span class="text-xs text-zinc-500">Relative score</span>
+        </div>
+
+        <div id="breakdownBars" class="space-y-3"></div>
+
+        <p class="text-[10px] text-zinc-500 mt-4">
+          Scores show how closely your selected answers align with each class in this quiz. They are recommendations, not objective performance rankings.
+        </p>
+      </div>
+
+      <div class="bg-iron-900/90 border border-iron-700 rounded-xl p-4 sm:p-5 mb-6">
+        <h3 class="text-xs uppercase tracking-[0.18em] text-gold-400 font-semibold mb-3">Your Playstyle Profile</h3>
+        <div id="profileBreakdown" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-3">
+        <button id="copyDiscordBtn" type="button" class="btn-primary flex-1 px-5 py-3 rounded-xl text-white text-sm font-semibold">
+          Copy Result for Discord
+        </button>
+
+        <button id="retakeBtn" type="button" class="btn-gold px-5 py-3 rounded-xl text-gold-300 text-sm font-semibold">
+          Retake Quiz
+        </button>
+      </div>
+
+    </section>
+
+  </main>
+
+  <footer class="mt-5 text-center text-xs text-zinc-500">
+    4Prestige • Unofficial Playstyle Guide • Level 90 Cap • +24 Max Upgrade
+  </footer>
+
+</div>
+
+<!-- CLASS BROWSER -->
+<div id="browseModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+  <div class="metallic-panel rounded-2xl w-full max-w-4xl max-h-[88vh] flex flex-col overflow-hidden fade-in">
+
+    <div class="flex items-center justify-between px-5 sm:px-6 py-4 border-b border-iron-700">
+      <div>
+        <p class="text-[11px] uppercase tracking-[0.2em] text-gold-400 font-semibold">Quick Reference</p>
+        <h3 class="font-display text-lg sm:text-xl font-bold text-white">All 6 4Story Classes</h3>
+      </div>
+
+      <button id="closeBrowseBtn" type="button" class="w-9 h-9 rounded-lg bg-iron-800 hover:bg-iron-700 border border-iron-600 text-zinc-300 hover:text-white">
+        ✕
+      </button>
     </div>
-  </div>
 
-  <!-- Toast Notification -->
-  <div id="toast" class="pointer-events-none fixed bottom-6 left-1/2 -translate-x-1/2 translate-y-4 opacity-0 transition-all duration-300 z-50 px-5 py-2.5 rounded-xl bg-iron-800 border border-gold-500/70 text-gold-300 text-sm font-semibold shadow-2xl flex items-center gap-2">
-    <svg class="w-4 h-4 text-gold-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-      <polyline points="20 6 9 17 4 12"/>
-    </svg>
-    <span id="toastText">Copied!</span>
+    <div id="browseGrid" class="p-5 sm:p-6 overflow-y-auto grid grid-cols-1 md:grid-cols-2 gap-4"></div>
   </div>
+</div>
 
-  <script>
-    const CLASSES = {
-      A: {
-        key: 'A',
-        id: 'warrior',
-        name: 'Warrior',
-        tagline: 'Frontline Bruiser & Tank',
-        color: '#e05a47',
-        barClass: 'from-crimson-600 to-crimson-400',
-        gear: 'Heavy Armor • 2H Sword / Axe',
-        summary: 'You thrive right in the middle of the chaos. Warriors soak heavy damage, chain stuns to disrupt enemy lines, and bully targets up close while giving your team space to operate.',
-        strengths: [
-          { label: 'Battleground', text: 'Unstoppable frontline anchor that breaks enemy formations.' },
-          { label: 'Playground', text: 'Strong melee pressure and stun chains in close 1v1 brawls.' },
-          { label: 'Farm Map', text: 'Pulls big monster packs safely with high defense.' },
-          { label: "Marduk's Nest", text: 'Reliable tanking presence to keep bosses focused.' }
-        ],
-        icon: `<svg class="w-7 h-7 text-gold-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 17.5L3 6V3h3l11.5 11.5"/><path d="M13 19l6-6"/><path d="M16 16l4 4"/><path d="M19 21l2-2"/></svg>`
-      },
-      B: {
-        key: 'B',
-        id: 'nightwalker',
-        name: 'Nightwalker',
-        tagline: 'Stealth Burst Assassin',
-        color: '#a855f7',
-        barClass: 'from-purple-600 to-fuchsia-400',
-        gear: 'Leather Armor • Daggers / Chakrams',
-        summary: 'You play for speed, stealth, and high-impact outplays. Nightwalkers pick the exact moment to strike, delete squishy backliners in seconds, and vanish before the enemy team can react.',
-        strengths: [
-          { label: 'Battleground', text: 'Flanks healers and mages to swing key fights instantly.' },
-          { label: 'Playground', text: 'Explosive opener combos and unmatched reset potential.' },
-          { label: 'Farm Map', text: 'Rapid single-target clears and fast movement between spots.' },
-          { label: 'Battle Royale', text: 'Master of stealth third-partying and clean escapes.' }
-        ],
-        icon: `<svg class="w-7 h-7 text-gold-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L9 14l3 8 3-8-3-12z"/><path d="M5 12h14"/></svg>`
-      },
-      C: {
-        key: 'C',
-        id: 'archer',
-        name: 'Archer',
-        tagline: 'Ranged Kiter & DPS',
-        color: '#22c55e',
-        barClass: 'from-emerald-600 to-green-400',
-        gear: 'Leather / Mail • Bow / Crossbow',
-        summary: 'You win with spacing, precision, and relentless ranged pressure. Archers pick targets apart from max distance, punish anyone who chases without a plan, and farm smoothly with minimal risk.',
-        strengths: [
-          { label: 'Battleground', text: 'Consistent long-range pressure from safe backline angles.' },
-          { label: 'Playground', text: 'Top-tier kiting and clean chip damage in duels.' },
-          { label: 'Farm Map', text: 'Effortless, safe ranged grinding with low downtime.' },
-          { label: 'Battle Royale', text: 'Controls open sightlines and cleans up wounded players.' }
-        ],
-        icon: `<svg class="w-7 h-7 text-gold-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><line x1="21" y1="3" x2="12" y2="12"/></svg>`
-      },
-      D: {
-        key: 'D',
-        id: 'wizard',
-        name: 'Wizard',
-        tagline: 'High-Burst AoE Mage',
-        color: '#38bdf8',
-        barClass: 'from-sky-600 to-cyan-300',
-        gear: 'Cloth Armor • Staff / Wand',
-        summary: 'You love explosive, fight-defining moments. Wizards control space with devastating crowd control and massive AoE spells that can wipe stacked enemies—and entire dungeon rooms—in seconds.',
-        strengths: [
-          { label: 'Battleground', text: 'Huge AoE wipes on grouped enemies and choke points.' },
-          { label: 'Playground', text: 'One-combo burst potential once you control the pace.' },
-          { label: 'Farm Map', text: 'Blistering AoE clear speed for grinding monsters fast.' },
-          { label: "Marduk's Nest", text: 'Heavy spell DPS for burning adds and bosses quickly.' }
-        ],
-        icon: `<svg class="w-7 h-7 text-gold-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>`
-      },
-      E: {
-        key: 'E',
-        id: 'summoner',
-        name: 'Summoner',
-        tagline: 'Pet & Control Specialist',
-        color: '#d4af37',
-        barClass: 'from-amber-600 to-gold-300',
-        gear: 'Cloth / Leather • Companion Control',
-        summary: 'You prefer smart positioning and steady attrition. With a summon fighting beside you, Summoners zone out opponents, apply relentless pressure, and breeze through solo PvE content comfortably.',
-        strengths: [
-          { label: 'Battleground', text: 'Great disruption and zoning with pet pressure.' },
-          { label: 'Playground', text: 'Outlasts aggressive duelists with constant dual-threat control.' },
-          { label: 'Farm Map', text: 'Super chill solo farming while your summon tanks hits.' },
-          { label: 'Battle Royale', text: 'Wins slow wars of attrition by controlling territory.' }
-        ],
-        icon: `<svg class="w-7 h-7 text-gold-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.3L20.5 9l-4.2 4.1 1 5.9L12 16.2 6.7 19l1-5.9L3.5 9l5.9-.7L12 3z"/></svg>`
-      },
-      F: {
-        key: 'F',
-        id: 'priest',
-        name: 'Priest',
-        tagline: 'Healer & Team Backbone',
-        color: '#f4f4f5',
-        barClass: 'from-zinc-400 to-white',
-        gear: 'Cloth Armor • Support & Sustain',
-        summary: 'You are the reason your guild wins wars and clears hard raids. Priests bring clutch heals, powerful buffs, and near-unkillable sustain that makes you one of the most wanted classes on 4Prestige.',
-        strengths: [
-          { label: 'Battleground', text: 'Keeps pushes alive and flips losing fights with buffs.' },
-          { label: 'Playground', text: 'Extreme sustain that outlasts bursts and cooldowns.' },
-          { label: "Marduk's Nest", text: 'First pick for every 5–7 player dungeon and raid group.' },
-          { label: 'Battle Royale', text: 'Incredible survivability all the way to the final circle.' }
-        ],
-        icon: `<svg class="w-7 h-7 text-gold-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M5 9h14"/></svg>`
-      }
+<div id="toast" role="status" aria-live="polite" class="pointer-events-none fixed bottom-6 left-1/2 -translate-x-1/2 translate-y-4 opacity-0 transition-all duration-300 z-50 px-5 py-2.5 rounded-xl bg-iron-800 border border-gold-500/70 text-gold-300 text-sm font-semibold shadow-2xl">
+  <span id="toastText">Copied!</span>
+</div>
+
+<script>
+/* =========================================================
+   CLASS DATA
+========================================================= */
+
+const CLASSES = {
+  A: {
+    name: 'Warrior',
+    tagline: 'Frontline Bruiser & Tank',
+    color: '#e05a47',
+    barClass: 'from-crimson-600 to-crimson-400',
+    gear: 'Heavy Armor • 2H Sword / Axe',
+    summary: 'You thrive in the middle of the chaos. Warriors absorb pressure, disrupt enemy lines with close-range control and create space for their team.',
+    strengths: [
+      ['Battleground', 'A durable frontline presence that can disrupt enemy formations.'],
+      ['Playground', 'Melee pressure and control in close-range fights.'],
+      ['Farm Map', 'Can handle large monster groups with strong defenses.'],
+      ["Marduk's Nest", 'A dependable frontline presence for group PvE.']
+    ],
+    icon: '<svg class="w-7 h-7 text-gold-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 17.5L3 6V3h3l11.5 11.5"/><path d="M13 19l6-6"/><path d="M16 16l4 4"/><path d="M19 21l2-2"/></svg>'
+  },
+
+  B: {
+    name: 'Nightwalker',
+    tagline: 'Stealth Burst Assassin',
+    color: '#a855f7',
+    barClass: 'from-purple-600 to-fuchsia-400',
+    gear: 'Leather Armor • Daggers / Chakrams',
+    summary: 'You prefer speed, stealth and decisive openings. Nightwalkers look for isolated targets, deliver high-impact burst and use mobility to disengage or reposition.',
+    strengths: [
+      ['Battleground', 'Can threaten vulnerable backline targets from unexpected angles.'],
+      ['Playground', 'Rewards timing, opening combos and smart disengages.'],
+      ['Farm Map', 'Quick movement and focused single-target damage.'],
+      ['Battle Royale', 'Stealth and mobility create opportunities to choose engagements.']
+    ],
+    icon: '<svg class="w-7 h-7 text-gold-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L9 14l3 8 3-8-3-12z"/><path d="M5 12h14"/></svg>'
+  },
+
+  C: {
+    name: 'Archer',
+    tagline: 'Ranged Kiter & DPS',
+    color: '#22c55e',
+    barClass: 'from-emerald-600 to-green-400',
+    gear: 'Leather / Mail • Bow / Crossbow',
+    summary: 'You value spacing, precision and sustained ranged pressure. Archers punish careless approaches, control sightlines and keep dealing damage while staying mobile.',
+    strengths: [
+      ['Battleground', 'Consistent ranged pressure from useful backline angles.'],
+      ['Playground', 'Kiting and spacing reward awareness and precision.'],
+      ['Farm Map', 'Safe ranged damage with relatively low exposure.'],
+      ['Battle Royale', 'Can control open sightlines and pressure weakened opponents.']
+    ],
+    icon: '<svg class="w-7 h-7 text-gold-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M21 3L12 12"/></svg>'
+  },
+
+  D: {
+    name: 'Wizard',
+    tagline: 'High-Burst AoE Mage',
+    color: '#38bdf8',
+    barClass: 'from-sky-600 to-cyan-300',
+    gear: 'Cloth Armor • Staff / Wand',
+    summary: 'You enjoy controlling space and creating decisive moments. Wizards bring powerful area damage and crowd control, rewarding timing, positioning and awareness.',
+    strengths: [
+      ['Battleground', 'Area damage can punish grouped enemies and crowded choke points.'],
+      ['Playground', 'Control and burst can create powerful openings.'],
+      ['Farm Map', 'Area damage is suited to clearing clustered monsters.'],
+      ["Marduk's Nest", 'Strong spell damage against groups of enemies and bosses.']
+    ],
+    icon: '<svg class="w-7 h-7 text-gold-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>'
+  },
+
+  E: {
+    name: 'Summoner',
+    tagline: 'Pet & Control Specialist',
+    color: '#d4af37',
+    barClass: 'from-amber-600 to-gold-300',
+    gear: 'Cloth / Leather • Companion Control',
+    summary: 'You like managing a second presence on the battlefield. Summoners combine positioning, pet pressure and control to create steady threats and support independent PvE play.',
+    strengths: [
+      ['Battleground', 'Pet pressure and disruption can complicate enemy positioning.'],
+      ['Playground', 'A second threat creates opportunities to control the pace.'],
+      ['Farm Map', 'A summon can help absorb pressure during solo farming.'],
+      ['Battle Royale', 'Zoning and sustained pressure suit patient engagements.']
+    ],
+    icon: '<svg class="w-7 h-7 text-gold-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.3L20.5 9l-4.2 4.1 1 5.9L12 16.2 6.7 19l1-5.9L3.5 9l5.9-.7L12 3z"/></svg>'
+  },
+
+  F: {
+    name: 'Priest',
+    tagline: 'Healer & Team Backbone',
+    color: '#f4f4f5',
+    barClass: 'from-zinc-400 to-white',
+    gear: 'Cloth Armor • Support & Sustain',
+    summary: 'You enjoy keeping a group operating at its best. Priests provide healing, buffs and sustain, making positioning, awareness and timing central to their contribution.',
+    strengths: [
+      ['Battleground', 'Keeps allies fighting and can turn pressure with timely support.'],
+      ['Playground', 'Sustain rewards patience and managing defensive tools.'],
+      ["Marduk's Nest", 'A valuable support role in coordinated dungeon groups.'],
+      ['Battle Royale', 'Healing and defensive support can help maintain longevity.']
+    ],
+    icon: '<svg class="w-7 h-7 text-gold-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M5 9h14"/></svg>'
+  }
+};
+
+/* =========================================================
+   QUESTION BANK
+
+   Each answer has a score profile across all six classes.
+   The selected answer is what determines the points.
+
+   Score 3 = strong match
+   Score 1 = secondary compatibility
+   Score 0 = no meaningful match
+========================================================= */
+
+const QUESTIONS = [
+
+  {
+    category: 'Combat Role',
+    weight: 1.2,
+    text: 'When a large fight breaks out, what do you naturally want to do?',
+    options: [
+      ['Get into the middle of the fight and disrupt whoever comes close.', {A:3,B:0,C:0,D:0,E:0,F:1}],
+      ['Find an opening and surprise an important target.', {A:0,B:3,C:1,D:0,E:0,F:0}],
+      ['Stay at range and keep pressure on the enemy.', {A:0,B:1,C:3,D:1,E:0,F:0}],
+      ['Wait for enemies to group up, then hit several at once.', {A:0,B:0,C:1,D:3,E:1,F:0}],
+      ['Control the fight with my companion and constant pressure.', {A:0,B:0,C:0,D:1,E:3,F:0}],
+      ['Keep allies alive and help the group stay in the fight.', {A:1,B:0,C:0,D:0,E:0,F:3}]
+    ]
+  },
+
+  {
+    category: 'PvP',
+    weight: 1.2,
+    text: 'In a 1v1 duel, which kind of advantage sounds most satisfying?',
+    options: [
+      ['Winning through toughness, close-range pressure and control.', {A:3,B:0,C:0,D:0,E:0,F:1}],
+      ['Catching the opponent off guard with a fast burst.', {A:0,B:3,C:1,D:0,E:0,F:0}],
+      ['Managing distance and landing attacks without being caught.', {A:0,B:1,C:3,D:0,E:0,F:0}],
+      ['Setting up control and landing a decisive spell combo.', {A:0,B:0,C:0,D:3,E:0,F:0}],
+      ['Splitting the opponent’s attention between me and my summon.', {A:0,B:0,C:0,D:0,E:3,F:0}],
+      ['Outlasting pressure with recovery and defensive timing.', {A:1,B:0,C:0,D:0,E:0,F:3}]
+    ]
+  },
+
+  {
+    category: 'PvE & Farming',
+    weight: 1.1,
+    text: 'What makes a farming session enjoyable for you?',
+    options: [
+      ['Gathering a large group of monsters and handling the pressure.', {A:3,B:0,C:0,D:1,E:1,F:0}],
+      ['Moving quickly between targets and finishing them one by one.', {A:0,B:3,C:1,D:0,E:0,F:0}],
+      ['Killing safely from a distance with minimal downtime.', {A:0,B:1,C:3,D:0,E:0,F:0}],
+      ['Clearing a whole cluster with area damage.', {A:0,B:0,C:1,D:3,E:1,F:0}],
+      ['Letting my companion help while I manage the fight.', {A:0,B:0,C:0,D:1,E:3,F:0}],
+      ['Being durable and useful when joining group farming.', {A:1,B:0,C:0,D:0,E:0,F:3}]
+    ]
+  },
+
+  {
+    category: 'Combat Style',
+    weight: 1,
+    text: 'Which equipment and combat fantasy appeals to you most?',
+    options: [
+      ['Heavy armor and a powerful two-handed weapon.', {A:3,B:0,C:0,D:0,E:0,F:0}],
+      ['Daggers or chakrams, speed and precise openings.', {A:0,B:3,C:0,D:0,E:0,F:0}],
+      ['A bow or crossbow and accurate ranged attacks.', {A:0,B:0,C:3,D:0,E:0,F:0}],
+      ['A staff or wand and powerful spells.', {A:0,B:0,C:0,D:3,E:0,F:0}],
+      ['A companion, tactical control and flexible positioning.', {A:0,B:0,C:0,D:0,E:3,F:0}],
+      ['Support abilities, buffs and keeping a team standing.', {A:0,B:0,C:0,D:0,E:0,F:3}]
+    ]
+  },
+
+  {
+    category: 'Battle Royale',
+    weight: 1.1,
+    text: 'In a chaotic Battle Royale match, what is your preferred approach?',
+    options: [
+      ['Take fights directly and trust my ability to endure.', {A:3,B:0,C:0,D:0,E:0,F:1}],
+      ['Stay patient, strike at the right moment and escape.', {A:0,B:3,C:1,D:0,E:0,F:0}],
+      ['Keep distance, use sightlines and punish exposed players.', {A:0,B:1,C:3,D:0,E:0,F:0}],
+      ['Save powerful abilities for a decisive grouped fight.', {A:0,B:0,C:0,D:3,E:0,F:0}],
+      ['Control space and wear opponents down over time.', {A:0,B:0,C:0,D:1,E:3,F:0}],
+      ['Prioritize survival and use sustain to stay in the match.', {A:1,B:0,C:0,D:0,E:0,F:3}]
+    ]
+  },
+
+  {
+    category: 'Survivability',
+    weight: 1,
+    text: 'When an enemy suddenly focuses you, what would you rather rely on?',
+    options: [
+      ['Armor, health and the ability to withstand the attack.', {A:3,B:0,C:0,D:0,E:1,F:1}],
+      ['Stealth, movement and breaking contact.', {A:0,B:3,C:1,D:0,E:0,F:0}],
+      ['Range and positioning so enemies struggle to reach me.', {A:0,B:1,C:3,D:0,E:0,F:0}],
+      ['Control abilities that stop the threat before it gets close.', {A:0,B:0,C:0,D:3,E:0,F:0}],
+      ['My summon and tools that divide incoming pressure.', {A:0,B:0,C:0,D:0,E:3,F:0}],
+      ['Healing, buffs and defensive support abilities.', {A:1,B:0,C:0,D:0,E:0,F:3}]
+    ]
+  },
+
+  {
+    category: 'Team Contribution',
+    weight: 1.1,
+    text: 'What kind of compliment would make you happiest after a guild fight?',
+    options: [
+      ['“You held the frontline and gave us room to fight.”', {A:3,B:0,C:0,D:0,E:0,F:1}],
+      ['“You removed their key target at exactly the right time.”', {A:0,B:3,C:0,D:0,E:0,F:0}],
+      ['“Your ranged pressure kept them from advancing.”', {A:0,B:0,C:3,D:0,E:0,F:0}],
+      ['“That spell combo completely changed the fight.”', {A:0,B:0,C:0,D:3,E:0,F:0}],
+      ['“Your summon and control kept disrupting them.”', {A:0,B:0,C:0,D:0,E:3,F:0}],
+      ['“Your heals and buffs kept the whole group going.”', {A:0,B:0,C:0,D:0,E:0,F:3}]
+    ]
+  },
+
+  {
+    category: 'Positioning',
+    weight: 1,
+    text: 'Where do you feel most comfortable positioning yourself?',
+    options: [
+      ['Close to the action, where I can influence the frontline.', {A:3,B:0,C:0,D:0,E:0,F:1}],
+      ['On the edge of the fight, ready to flank or disengage.', {A:0,B:3,C:1,D:0,E:0,F:0}],
+      ['At a safe distance with a clear line of sight.', {A:0,B:1,C:3,D:0,E:0,F:0}],
+      ['Where I can catch several opponents with abilities.', {A:0,B:0,C:0,D:3,E:0,F:0}],
+      ['At a flexible distance where I can direct my companion.', {A:0,B:0,C:0,D:0,E:3,F:0}],
+      ['Near allies, where I can react to whoever needs help.', {A:0,B:0,C:0,D:0,E:0,F:3}]
+    ]
+  },
+
+  {
+    category: 'Independence',
+    weight: 1,
+    text: 'When playing alone, which situation sounds most appealing?',
+    options: [
+      ['Taking on difficult groups without worrying too much about damage.', {A:3,B:0,C:0,D:0,E:1,F:0}],
+      ['Moving efficiently and picking off targets quickly.', {A:0,B:3,C:1,D:0,E:0,F:0}],
+      ['Keeping enemies away while steadily clearing them.', {A:0,B:1,C:3,D:0,E:0,F:0}],
+      ['Using area abilities to clear groups efficiently.', {A:0,B:0,C:0,D:3,E:1,F:0}],
+      ['Having a companion that helps me handle encounters.', {A:0,B:0,C:0,D:0,E:3,F:0}],
+      ['Preparing carefully and staying safe through sustain.', {A:1,B:0,C:0,D:0,E:0,F:3}]
+    ]
+  },
+
+  {
+    category: 'Decision-making',
+    weight: 1,
+    text: 'Which kind of split-second decision do you most enjoy making?',
+    options: [
+      ['When to commit and lock an enemy down.', {A:3,B:0,C:0,D:0,E:0,F:0}],
+      ['When to reveal myself and commit to a target.', {A:0,B:3,C:0,D:0,E:0,F:0}],
+      ['When to reposition to keep the best range.', {A:0,B:0,C:3,D:0,E:0,F:0}],
+      ['When to spend a major ability for maximum impact.', {A:0,B:0,C:0,D:3,E:0,F:0}],
+      ['When to redirect pressure or reposition my companion.', {A:0,B:0,C:0,D:0,E:3,F:0}],
+      ['Who needs support now and which ability to use.', {A:0,B:0,C:0,D:0,E:0,F:3}]
+    ]
+  },
+
+  {
+    category: 'Group PvE',
+    weight: 1,
+    text: 'What role would you most like to fill in a dungeon group?',
+    options: [
+      ['Take the pressure and keep dangerous enemies occupied.', {A:3,B:0,C:0,D:0,E:0,F:1}],
+      ['Deal focused damage and move efficiently between threats.', {A:0,B:3,C:1,D:0,E:0,F:0}],
+      ['Deliver consistent damage while maintaining safe spacing.', {A:0,B:1,C:3,D:0,E:0,F:0}],
+      ['Clear groups of enemies with powerful spells.', {A:0,B:0,C:0,D:3,E:1,F:0}],
+      ['Add another source of pressure and control through my pet.', {A:0,B:0,C:0,D:1,E:3,F:0}],
+      ['Keep the group healthy and improve its ability to survive.', {A:1,B:0,C:0,D:0,E:0,F:3}]
+    ]
+  },
+
+  {
+    category: 'Pace',
+    weight: .9,
+    text: 'Which rhythm of combat sounds most satisfying over a long session?',
+    options: [
+      ['Steady, direct engagements where I control the pace up close.', {A:3,B:0,C:0,D:0,E:0,F:0}],
+      ['Short, intense bursts followed by repositioning.', {A:0,B:3,C:1,D:0,E:0,F:0}],
+      ['Consistent attacks while moving and maintaining distance.', {A:0,B:1,C:3,D:0,E:0,F:0}],
+      ['Building toward high-impact ability combinations.', {A:0,B:0,C:0,D:3,E:0,F:0}],
+      ['Managing several ongoing sources of pressure.', {A:0,B:0,C:0,D:0,E:3,F:0}],
+      ['Watching the whole group and responding as situations change.', {A:0,B:0,C:0,D:0,E:0,F:3}]
+    ]
+  },
+
+  {
+    category: 'Complexity',
+    weight: .9,
+    text: 'Which challenge would you rather master?',
+    options: [
+      ['Knowing when to engage, control and protect space.', {A:3,B:0,C:0,D:0,E:0,F:0}],
+      ['Perfecting timing, target selection and escape routes.', {A:0,B:3,C:0,D:0,E:0,F:0}],
+      ['Maintaining ideal distance and accurate target selection.', {A:0,B:0,C:3,D:0,E:0,F:0}],
+      ['Combining abilities and positioning for maximum area impact.', {A:0,B:0,C:0,D:3,E:0,F:0}],
+      ['Coordinating my own actions with a companion’s pressure.', {A:0,B:0,C:0,D:0,E:3,F:0}],
+      ['Tracking allies, enemy threats and support timing at once.', {A:0,B:0,C:0,D:0,E:0,F:3}]
+    ]
+  },
+
+  {
+    category: 'Preferred Impact',
+    weight: 1,
+    text: 'When you make a big difference in a fight, what do you hope happened?',
+    options: [
+      ['The enemy push stalled because I held my ground.', {A:3,B:0,C:0,D:0,E:0,F:1}],
+      ['A dangerous opponent was taken out before they could react.', {A:0,B:3,C:0,D:0,E:0,F:0}],
+      ['The enemy was constantly pressured and could not advance freely.', {A:0,B:0,C:3,D:0,E:0,F:0}],
+      ['Several enemies were caught in a devastating ability sequence.', {A:0,B:0,C:0,D:3,E:0,F:0}],
+      ['My companion and I controlled the space and disrupted their plan.', {A:0,B:0,C:0,D:0,E:3,F:0}],
+      ['My team survived a situation that should have gone badly.', {A:0,B:0,C:0,D:0,E:0,F:3}]
+    ]
+  },
+
+  {
+    category: 'Long-term Enjoyment',
+    weight: .9,
+    text: 'Which kind of mastery would keep you interested in a class for months?',
+    options: [
+      ['Becoming a dependable frontline player who reads engagements well.', {A:3,B:0,C:0,D:0,E:0,F:0}],
+      ['Becoming precise with stealth, burst windows and movement.', {A:0,B:3,C:0,D:0,E:0,F:0}],
+      ['Becoming excellent at range, kiting and target prioritization.', {A:0,B:0,C:3,D:0,E:0,F:0}],
+      ['Mastering spell timing, area control and damage windows.', {A:0,B:0,C:0,D:3,E:0,F:0}],
+      ['Learning to get the most from companion control and positioning.', {A:0,B:0,C:0,D:0,E:3,F:0}],
+      ['Becoming an exceptionally reliable support player.', {A:0,B:0,C:0,D:0,E:0,F:3}]
+    ]
+  }
+
+];
+
+/* =========================================================
+   QUIZ CONFIGURATION
+========================================================= */
+
+const MODE_LENGTHS = {
+  short: 5,
+  medium: 10,
+  long: 15
+};
+
+const MODE_LABELS = {
+  short: 'Short Quiz',
+  medium: 'Medium Quiz',
+  long: 'Long Quiz'
+};
+
+const CLASS_KEYS = ['A','B','C','D','E','F'];
+
+let selectedMode = 'medium';
+let currentQuestionIndex = 0;
+let answers = Array(15).fill(null);
+let autoAdvanceTimer = null;
+let toastTimer = null;
+let lastDiscordSnippet = '';
+
+const $ = id => document.getElementById(id);
+
+const startScreen = $('startScreen');
+const quizScreen = $('quizScreen');
+const resultsScreen = $('resultsScreen');
+
+const browseModal = $('browseModal');
+
+/* =========================================================
+   GENERAL UI
+========================================================= */
+
+function showToast(message) {
+  $('toastText').textContent = message;
+
+  const toast = $('toast');
+
+  toast.classList.remove('opacity-0', 'translate-y-4');
+  toast.classList.add('opacity-100', 'translate-y-0');
+
+  clearTimeout(toastTimer);
+
+  toastTimer = setTimeout(() => {
+    toast.classList.add('opacity-0', 'translate-y-4');
+    toast.classList.remove('opacity-100', 'translate-y-0');
+  }, 2200);
+}
+
+function switchScreen(screen) {
+  startScreen.classList.add('hidden');
+  quizScreen.classList.add('hidden');
+  resultsScreen.classList.add('hidden');
+
+  if (screen === 'start') startScreen.classList.remove('hidden');
+  if (screen === 'quiz') quizScreen.classList.remove('hidden');
+  if (screen === 'results') resultsScreen.classList.remove('hidden');
+}
+
+function selectMode(mode) {
+  selectedMode = mode;
+
+  document.querySelectorAll('[data-mode]').forEach(button => {
+    button.classList.toggle('selected', button.dataset.mode === mode);
+  });
+
+  $('startQuizBtn').textContent = `Start ${MODE_LABELS[mode]} →`;
+}
+
+function renderStartBadges() {
+  $('startClassBadges').innerHTML = CLASS_KEYS.map(key => {
+    const cls = CLASSES[key];
+
+    return `
+      <div class="bg-iron-900/80 border border-iron-700 rounded-xl px-3 py-2.5 text-left">
+        <div class="text-xs font-semibold text-white">${cls.name}</div>
+        <div class="text-[11px] text-zinc-400">${cls.tagline}</div>
+      </div>
+    `;
+  }).join('');
+}
+
+/* =========================================================
+   CLASS BROWSER
+========================================================= */
+
+function renderBrowseModal() {
+  $('browseGrid').innerHTML = CLASS_KEYS.map(key => {
+    const cls = CLASSES[key];
+
+    return `
+      <article class="bg-iron-900/90 border border-iron-700 hover:border-gold-500/45 rounded-xl p-4 transition">
+
+        <div class="flex items-start gap-3 mb-3">
+          <div class="w-11 h-11 rounded-xl bg-iron-800 border border-gold-500/45 flex items-center justify-center shrink-0">
+            ${cls.icon}
+          </div>
+
+          <div>
+            <h4 class="font-display text-lg font-bold text-white leading-tight">${cls.name}</h4>
+            <p class="text-xs font-semibold text-gold-400">${cls.tagline}</p>
+            <p class="text-[11px] text-zinc-500 mt-0.5">${cls.gear}</p>
+          </div>
+        </div>
+
+        <p class="text-xs text-zinc-300 leading-relaxed mb-3">${cls.summary}</p>
+
+        <div class="grid grid-cols-1 gap-1.5">
+          ${cls.strengths.map(strength => `
+            <div class="text-[11px] bg-iron-850 border border-iron-700/80 rounded-lg px-2.5 py-1.5">
+              <span class="text-gold-400 font-semibold">${strength[0]}:</span>
+              <span class="text-zinc-300"> ${strength[1]}</span>
+            </div>
+          `).join('')}
+        </div>
+
+      </article>
+    `;
+  }).join('');
+}
+
+/* =========================================================
+   QUIZ ENGINE
+========================================================= */
+
+function startQuiz() {
+  clearTimeout(autoAdvanceTimer);
+
+  currentQuestionIndex = 0;
+  answers = Array(QUESTIONS.length).fill(null);
+
+  switchScreen('quiz');
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const question = QUESTIONS[currentQuestionIndex];
+  const total = MODE_LENGTHS[selectedMode];
+  const questionNumber = currentQuestionIndex + 1;
+  const percentage = Math.round(questionNumber / total * 100);
+  const selected = answers[currentQuestionIndex];
+
+  $('questionCounter').textContent =
+    `Question ${questionNumber} of ${total}`;
+
+  $('progressPercent').textContent = `${percentage}%`;
+  $('progressBar').style.width = `${percentage}%`;
+
+  $('questionCategory').textContent = question.category;
+  $('questionText').textContent = question.text;
+
+  const questionBlock = $('questionBlock');
+
+  questionBlock.classList.remove('fade-in');
+  void questionBlock.offsetWidth;
+  questionBlock.classList.add('fade-in');
+
+  $('choicesGrid').innerHTML = question.options.map((option, index) => {
+    const key = CLASS_KEYS[index];
+    const isSelected = selected === index;
+
+    return `
+      <button
+        type="button"
+        data-choice="${index}"
+        aria-pressed="${isSelected}"
+        class="choice-card ${isSelected ? 'selected' : ''} w-full text-left rounded-xl p-3.5 sm:p-4 flex items-center gap-3.5"
+      >
+        <span class="w-8 h-8 rounded-lg shrink-0 flex items-center justify-center text-xs font-bold border
+          ${isSelected
+            ? 'bg-crimson-500 border-gold-400 text-white'
+            : 'bg-iron-950 border-iron-600 text-gold-400'}">
+          ${key}
+        </span>
+
+        <span class="text-sm sm:text-[15px] text-zinc-100 leading-snug flex-1">
+          ${option[0]}
+        </span>
+
+        <span class="hidden sm:inline-block text-[11px] text-zinc-500 font-medium px-1.5 py-0.5 rounded border border-iron-700 bg-iron-950">
+          ${index + 1}
+        </span>
+      </button>
+    `;
+  }).join('');
+
+  $('choicesGrid').querySelectorAll('[data-choice]').forEach(button => {
+    button.addEventListener('click', () => {
+      selectChoice(Number(button.dataset.choice), true);
+    });
+  });
+
+  $('backBtn').disabled = currentQuestionIndex === 0;
+
+  $('nextBtn').disabled = selected === null;
+
+  $('nextBtn').textContent =
+    currentQuestionIndex === total - 1
+      ? 'See My Class →'
+      : 'Next →';
+}
+
+function selectChoice(index, autoAdvance = false) {
+  clearTimeout(autoAdvanceTimer);
+
+  answers[currentQuestionIndex] = index;
+
+  renderQuestion();
+
+  if (autoAdvance) {
+    autoAdvanceTimer = setTimeout(goNext, 260);
+  }
+}
+
+function goNext() {
+  if (answers[currentQuestionIndex] === null) return;
+
+  if (currentQuestionIndex < MODE_LENGTHS[selectedMode] - 1) {
+    currentQuestionIndex++;
+    renderQuestion();
+  } else {
+    showResults();
+  }
+}
+
+function goBack() {
+  clearTimeout(autoAdvanceTimer);
+
+  if (currentQuestionIndex > 0) {
+    currentQuestionIndex--;
+    renderQuestion();
+  }
+}
+
+/* =========================================================
+   SCORING
+
+   Each question has a different weight.
+
+   The selected answer contributes its score map.
+   The maximum possible score for each class is calculated
+   from the best score it could receive on every question.
+
+   Compatibility percentages are therefore normalized
+   independently and do not have to add up to 100%.
+========================================================= */
+
+function calculateScores() {
+  const total = MODE_LENGTHS[selectedMode];
+
+  const scores = Object.fromEntries(
+    CLASS_KEYS.map(key => [key, 0])
+  );
+
+  const maximumScores = Object.fromEntries(
+    CLASS_KEYS.map(key => [key, 0])
+  );
+
+  for (let i = 0; i < total; i++) {
+    const question = QUESTIONS[i];
+    const selectedAnswer = answers[i];
+
+    if (selectedAnswer === null) continue;
+
+    const weight = question.weight || 1;
+    const selectedScores = question.options[selectedAnswer][1];
+
+    CLASS_KEYS.forEach(key => {
+      scores[key] += (selectedScores[key] || 0) * weight;
+
+      const bestPossible = Math.max(
+        ...question.options.map(option => option[1][key] || 0)
+      );
+
+      maximumScores[key] += bestPossible * weight;
+    });
+  }
+
+  const ranked = CLASS_KEYS.map(key => {
+    const cls = CLASSES[key];
+
+    const compatibility = maximumScores[key] > 0
+      ? scores[key] / maximumScores[key]
+      : 0;
+
+    return {
+      key,
+      cls,
+      score: scores[key],
+      compatibility
     };
+  });
 
-    const QUESTIONS = [
-      {
-        text: 'In a big war or Battleground, where are you?',
-        options: {
-          A: 'Right in the front, tanking hits and disrupting enemies',
-          B: 'Invisible on the flank, waiting to delete a squishy target',
-          C: 'Picking people off from max range while kiting',
-          D: 'Nuking groups with huge AoE damage',
-          E: 'Fighting alongside my summon and locking down enemies',
-          F: 'Keeping the party alive and turning fights with buffs/heals'
-        }
-      },
-      {
-        text: 'How do you like to handle a 1v1 in the Playground?',
-        options: {
-          A: 'Out-muscle them with stuns and pure melee pressure',
-          B: 'Catch them off guard, burst fast, vanish if it goes sideways',
-          C: 'Stay out of reach, kite, and chip them down safely',
-          D: 'Control the space and blow them up in one combo',
-          E: 'Let my pet do the dirty work while I outlast them',
-          F: 'Out-sustain them until they run out of cooldowns'
-        }
-      },
-      {
-        text: "When you're solo grinding the Farm Map or dungeons, what matters most?",
-        options: {
-          A: 'Pulling big packs and shrugging off the damage',
-          B: 'Fast single-target kills and moving quickly between spots',
-          C: 'Safe, effortless ranged farming without taking hits',
-          D: 'Melting an entire room with AoE in two seconds',
-          E: 'Chill farming while my summon tanks for me',
-          F: "Being unkillable and always wanted for group runs (like Marduk's Nest)"
-        }
-      },
-      {
-        text: 'What kind of gear/playstyle fantasy fits you best?',
-        options: {
-          A: 'Heavy armor, two-handed sword/axe, bruiser energy',
-          B: 'Daggers/charkrams, speed, crits, high-risk outplays',
-          C: 'Bow/crossbow, clean spacing, precision hits',
-          D: 'Staff/wand, big flashy spells, glass-cannon burst',
-          E: 'Hybrid control, managing a companion/summon',
-          F: 'Support powerhouse, backbone of every guild and raid'
-        }
-      },
-      {
-        text: "In a chaotic 4Prestige Royale / Battle Royale match, what's your plan?",
-        options: {
-          A: 'W-key into fights and brawl it out',
-          B: 'Hide, third-party a low target, and disappear',
-          C: 'Hold high ground / distance and clean up fights',
-          D: 'Save cooldowns for a massive AoE wipe',
-          E: 'Zone players out and win the war of attrition',
-          F: 'Survive forever and let everyone else eliminate each other'
-        }
-      }
-    ];
+  ranked.sort((a, b) => b.compatibility - a.compatibility);
 
-    const CLASS_KEYS = ['A', 'B', 'C', 'D', 'E', 'F'];
+  const highest = ranked[0].compatibility || 1;
 
-    // App State
-    let currentScreen = 'start';
-    let currentQuestionIndex = 0;
-    let answers = Array(QUESTIONS.length).fill(null);
-    let lastDiscordSnippet = '';
-    let autoAdvanceTimer = null;
+  ranked.forEach(result => {
+    result.relative = Math.round(
+      result.compatibility / highest * 100
+    );
+  });
 
-    // DOM Elements
-    const startScreen = document.getElementById('startScreen');
-    const quizScreen = document.getElementById('quizScreen');
-    const resultsScreen = document.getElementById('resultsScreen');
-    const startClassBadges = document.getElementById('startClassBadges');
-    const startQuizBtn = document.getElementById('startQuizBtn');
-    const brandResetBtn = document.getElementById('brandResetBtn');
+  return ranked;
+}
 
-    const questionCounter = document.getElementById('questionCounter');
-    const progressPercent = document.getElementById('progressPercent');
-    const progressBar = document.getElementById('progressBar');
-    const questionBlock = document.getElementById('questionBlock');
-    const questionText = document.getElementById('questionText');
-    const choicesGrid = document.getElementById('choicesGrid');
-    const backBtn = document.getElementById('backBtn');
-    const nextBtn = document.getElementById('nextBtn');
-    const nextBtnLabel = document.getElementById('nextBtnLabel');
+/* =========================================================
+   PLAYSTYLE PROFILE
+========================================================= */
 
-    const tieBadge = document.getElementById('tieBadge');
-    const resultIconWrap = document.getElementById('resultIconWrap');
-    const resultClassName = document.getElementById('resultClassName');
-    const resultTagline = document.getElementById('resultTagline');
-    const resultSummary = document.getElementById('resultSummary');
-    const resultStrengths = document.getElementById('resultStrengths');
-    const runnerUpLabel = document.getElementById('runnerUpLabel');
-    const breakdownBars = document.getElementById('breakdownBars');
-    const copyDiscordBtn = document.getElementById('copyDiscordBtn');
-    const retakeBtn = document.getElementById('retakeBtn');
-
-    const openBrowseBtn = document.getElementById('openBrowseBtn');
-    const closeBrowseBtn = document.getElementById('closeBrowseBtn');
-    const browseModal = document.getElementById('browseModal');
-    const browseGrid = document.getElementById('browseGrid');
-
-    const toast = document.getElementById('toast');
-    const toastText = document.getElementById('toastText');
-    let toastTimer = null;
-
-    function showToast(message) {
-      toastText.textContent = message;
-      toast.classList.remove('opacity-0', 'translate-y-4');
-      toast.classList.add('opacity-100', 'translate-y-0');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        toast.classList.add('opacity-0', 'translate-y-4');
-        toast.classList.remove('opacity-100', 'translate-y-0');
-      }, 2200);
+function renderProfile() {
+  const dimensions = [
+    {
+      name: 'Combat Preference',
+      questions: [0, 3, 7, 9]
+    },
+    {
+      name: 'PvP Approach',
+      questions: [1, 4, 6, 9, 13]
+    },
+    {
+      name: 'PvE & Independence',
+      questions: [2, 8, 10]
+    },
+    {
+      name: 'Team Contribution',
+      questions: [6, 10, 13]
+    },
+    {
+      name: 'Tactical Approach',
+      questions: [5, 7, 9, 11, 12, 14]
     }
+  ];
 
-    function copyTextToClipboard(text) {
-      const textArea = document.createElement('textarea');
-      textArea.value = text;
-      textArea.style.position = 'fixed';
-      textArea.style.left = '-9999px';
-      document.body.appendChild(textArea);
-      textArea.focus();
-      textArea.select();
-      try {
-        document.execCommand('copy');
-        showToast('Copied for Discord!');
-      } catch (err) {
-        showToast('Could not copy automatically.');
-      }
-      document.body.removeChild(textArea);
-    }
+  const descriptions = {
+    A: 'Frontline & direct pressure',
+    B: 'Stealth & burst',
+    C: 'Ranged pressure',
+    D: 'AoE & control',
+    E: 'Companion tactics',
+    F: 'Team support'
+  };
 
-    function switchScreen(screen) {
-      currentScreen = screen;
-      startScreen.classList.add('hidden');
-      quizScreen.classList.add('hidden');
-      resultsScreen.classList.add('hidden');
+  $('profileBreakdown').innerHTML = dimensions.map(dimension => {
+    const counts = Object.fromEntries(
+      CLASS_KEYS.map(key => [key, 0])
+    );
 
-      if (screen === 'start') {
-        startScreen.classList.remove('hidden');
-      } else if (screen === 'quiz') {
-        quizScreen.classList.remove('hidden');
-      } else if (screen === 'results') {
-        resultsScreen.classList.remove('hidden');
-      }
-    }
+    dimension.questions
+      .filter(index => index < MODE_LENGTHS[selectedMode])
+      .forEach(index => {
+        const answer = answers[index];
 
-    function renderStartBadges() {
-      startClassBadges.innerHTML = CLASS_KEYS.map(key => {
-        const cls = CLASSES[key];
-        return `
-          <div class="bg-iron-900/80 border border-iron-700 rounded-xl px-3 py-2.5 flex items-center gap-2.5 text-left">
-            <span class="w-7 h-7 rounded-lg bg-iron-800 border border-gold-500/35 flex items-center justify-center text-xs font-bold text-gold-400 shrink-0">${key}</span>
-            <div class="min-w-0">
-              <div class="text-xs font-semibold text-white truncate">${cls.name}</div>
-              <div class="text-[11px] text-zinc-400 truncate">${cls.tagline}</div>
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
+        if (answer !== null) {
+          const key = CLASS_KEYS[answer];
+          counts[key]++;
+        }
+      });
 
-    function renderBrowseModal() {
-      browseGrid.innerHTML = CLASS_KEYS.map(key => {
-        const cls = CLASSES[key];
-        return `
-          <div class="bg-iron-900/90 border border-iron-700 hover:border-gold-500/45 rounded-xl p-4 transition">
-            <div class="flex items-start gap-3 mb-3">
-              <div class="w-11 h-11 rounded-xl bg-iron-800 border border-gold-500/45 flex items-center justify-center shrink-0">
-                ${cls.icon}
-              </div>
-              <div>
-                <h4 class="font-display text-lg font-bold text-white leading-tight">${cls.name}</h4>
-                <p class="text-xs font-semibold text-gold-400">${cls.tagline}</p>
-                <p class="text-[11px] text-zinc-500 mt-0.5">${cls.gear}</p>
-              </div>
-            </div>
-            <p class="text-xs text-zinc-300 leading-relaxed mb-3">${cls.summary}</p>
-            <div class="grid grid-cols-1 gap-1.5">
-              ${cls.strengths.map(s => `
-                <div class="text-[11px] bg-iron-850 border border-iron-700/80 rounded-lg px-2.5 py-1.5">
-                  <span class="text-gold-400 font-semibold">${s.label}:</span>
-                  <span class="text-zinc-300"> ${s.text}</span>
-                </div>
-              `).join('')}
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
+    const winner = CLASS_KEYS.reduce((best, key) =>
+      counts[key] > counts[best] ? key : best
+    , CLASS_KEYS[0]);
 
-    function renderQuestion() {
-      const q = QUESTIONS[currentQuestionIndex];
-      const qNum = currentQuestionIndex + 1;
-      const pct = Math.round((qNum / QUESTIONS.length) * 100);
+    const hasAnswers = Object.values(counts).some(value => value > 0);
 
-      questionCounter.textContent = `Question ${qNum} of ${QUESTIONS.length}`;
-      progressPercent.textContent = `${pct}%`;
-      progressBar.style.width = `${pct}%`;
+    return `
+      <div class="bg-iron-850 border border-iron-700/80 rounded-lg p-3">
+        <div class="text-[11px] uppercase tracking-wider text-gold-400 font-semibold mb-1">
+          ${dimension.name}
+        </div>
+        <div class="text-xs text-zinc-200">
+          ${hasAnswers ? descriptions[winner] : 'Not enough answers'}
+        </div>
+      </div>
+    `;
+  }).join('');
+}
 
-      // Restart subtle entrance animation
-      questionBlock.classList.remove('fade-in');
-      void questionBlock.offsetWidth;
-      questionBlock.classList.add('fade-in');
+/* =========================================================
+   RESULTS
+========================================================= */
 
-      questionText.textContent = q.text;
+function showResults() {
+  clearTimeout(autoAdvanceTimer);
 
-      const selectedKey = answers[currentQuestionIndex];
+  const ranked = calculateScores();
 
-      choicesGrid.innerHTML = CLASS_KEYS.map((key, idx) => {
-        const isSelected = selectedKey === key;
-        return `
-          <button
-            type="button"
-            data-choice="${key}"
-            class="choice-card ${isSelected ? 'selected' : ''} w-full text-left rounded-xl p-3.5 sm:p-4 flex items-center gap-3.5 focus:outline-none"
-          >
-            <span class="w-8 h-8 rounded-lg shrink-0 flex items-center justify-center text-xs font-bold border ${
-              isSelected
-                ? 'bg-crimson-500 border-gold-400 text-white'
-                : 'bg-iron-950 border-iron-600 text-gold-400'
-            }">${key}</span>
-            <span class="text-sm sm:text-[15px] text-zinc-100 leading-snug flex-1">${q.options[key]}</span>
-            <span class="hidden sm:inline-block text-[11px] text-zinc-500 font-medium px-1.5 py-0.5 rounded border border-iron-700 bg-iron-950">${idx + 1}</span>
-          </button>
-        `;
-      }).join('');
+  const winner = ranked[0];
+  const runnerUp = ranked[1];
+  const third = ranked[2];
 
-      choicesGrid.querySelectorAll('[data-choice]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          selectChoice(btn.getAttribute('data-choice'), true);
+  const closeMatch =
+    winner.compatibility - runnerUp.compatibility < 0.08;
+
+  $('tieBadge').classList.toggle('hidden', !closeMatch);
+
+  $('tieBadge').textContent =
+    `Close match: ${winner.cls.name} & ${runnerUp.cls.name}`;
+
+  $('resultIconWrap').innerHTML = winner.cls.icon;
+
+  $('resultClassName').textContent = winner.cls.name;
+
+  $('resultTagline').textContent =
+    `${winner.cls.tagline} • ${winner.cls.gear}`;
+
+  $('resultModeLabel').textContent =
+    `${MODE_LABELS[selectedMode]} · ${MODE_LENGTHS[selectedMode]} questions`;
+
+  $('resultSummary').textContent =
+    `${winner.cls.summary} Your next closest matches are ${runnerUp.cls.name} and ${third.cls.name}, so consider those as alternatives if their gameplay appeals to you.`;
+
+  $('resultStrengths').innerHTML = winner.cls.strengths.map(strength => `
+    <div class="bg-iron-850 border border-iron-700/80 rounded-lg p-3">
+      <div class="text-[11px] uppercase tracking-wider text-gold-400 font-semibold mb-0.5">
+        ${strength[0]}
+      </div>
+      <div class="text-xs text-zinc-300 leading-relaxed">
+        ${strength[1]}
+      </div>
+    </div>
+  `).join('');
+
+  $('breakdownBars').innerHTML = ranked.map((result, index) => `
+    <div>
+      <div class="flex items-center justify-between text-xs mb-1 gap-3">
+        <span class="font-semibold ${index === 0 ? 'text-gold-300' : 'text-zinc-300'}">
+          ${index + 1}. ${result.cls.name}
+        </span>
+        <span class="font-semibold ${index === 0 ? 'text-gold-400' : 'text-zinc-400'}">
+          ${result.relative}%
+        </span>
+      </div>
+
+      <div class="w-full h-2.5 bg-iron-950 rounded-full overflow-hidden border border-iron-700/80">
+        <div
+          class="bar-fill h-full rounded-full bg-gradient-to-r ${result.cls.barClass}"
+          style="width:0%"
+          data-target="${result.relative}%"
+        ></div>
+      </div>
+    </div>
+  `).join('');
+
+  renderProfile();
+
+  lastDiscordSnippet =
+    `My 4Prestige Class Finder result: **${winner.cls.name}** (${winner.cls.tagline}). ` +
+    `Alternatives: **${runnerUp.cls.name}** and **${third.cls.name}**. ` +
+    `I took the ${MODE_LABELS[selectedMode]} (${MODE_LENGTHS[selectedMode]} questions)!`;
+
+  switchScreen('results');
+
+  requestAnimationFrame(() => {
+    setTimeout(() => {
+      $('breakdownBars')
+        .querySelectorAll('[data-target]')
+        .forEach(element => {
+          element.style.width = element.dataset.target;
         });
-      });
+    }, 60);
+  });
+}
 
-      backBtn.disabled = currentQuestionIndex === 0;
-      nextBtn.disabled = selectedKey === null;
-      nextBtnLabel.textContent = currentQuestionIndex === QUESTIONS.length - 1 ? 'See My Class' : 'Next';
-    }
+/* =========================================================
+   RESET & CLIPBOARD
+========================================================= */
 
-    function selectChoice(key, autoAdvance = false) {
-      clearTimeout(autoAdvanceTimer);
-      answers[currentQuestionIndex] = key;
+function resetQuiz(returnToStart = false) {
+  clearTimeout(autoAdvanceTimer);
 
-      choicesGrid.querySelectorAll('[data-choice]').forEach(btn => {
-        const btnKey = btn.getAttribute('data-choice');
-        const badge = btn.querySelector('span:first-child');
-        if (btnKey === key) {
-          btn.classList.add('selected');
-          badge.className = 'w-8 h-8 rounded-lg shrink-0 flex items-center justify-center text-xs font-bold border bg-crimson-500 border-gold-400 text-white';
-        } else {
-          btn.classList.remove('selected');
-          badge.className = 'w-8 h-8 rounded-lg shrink-0 flex items-center justify-center text-xs font-bold border bg-iron-950 border-iron-600 text-gold-400';
-        }
-      });
+  currentQuestionIndex = 0;
+  answers = Array(QUESTIONS.length).fill(null);
 
-      nextBtn.disabled = false;
+  if (returnToStart) {
+    switchScreen('start');
+  } else {
+    switchScreen('quiz');
+    renderQuestion();
+  }
+}
 
-      if (autoAdvance) {
-        autoAdvanceTimer = setTimeout(() => {
-          goNext();
-        }, 260);
-      }
-    }
+async function copyDiscordResult() {
+  try {
+    await navigator.clipboard.writeText(lastDiscordSnippet);
+    showToast('Copied for Discord!');
+  } catch {
+    const textarea = document.createElement('textarea');
 
-    function goNext() {
-      if (answers[currentQuestionIndex] === null) return;
-      if (currentQuestionIndex < QUESTIONS.length - 1) {
-        currentQuestionIndex++;
-        renderQuestion();
-      } else {
-        showResults();
-      }
-    }
+    textarea.value = lastDiscordSnippet;
+    textarea.style.position = 'fixed';
+    textarea.style.left = '-9999px';
 
-    function goBack() {
-      clearTimeout(autoAdvanceTimer);
-      if (currentQuestionIndex > 0) {
-        currentQuestionIndex--;
-        renderQuestion();
-      }
-    }
+    document.body.appendChild(textarea);
+    textarea.select();
 
-    function showResults() {
-      const counts = { A: 0, B: 0, C: 0, D: 0, E: 0, F: 0 };
-      answers.forEach(a => {
-        if (a && counts[a] !== undefined) counts[a]++;
-      });
+    const success = document.execCommand('copy');
 
-      const ranked = CLASS_KEYS.map(key => ({
-        key,
-        cls: CLASSES[key],
-        score: counts[key],
-        pct: Math.round((counts[key] / QUESTIONS.length) * 100)
-      })).sort((a, b) => b.score - a.score);
+    textarea.remove();
 
-      const topScore = ranked[0].score;
-      const tiedTop = ranked.filter(r => r.score === topScore);
-      const winner = ranked[0];
-      const runnerUp = ranked[1];
+    showToast(success ? 'Copied for Discord!' : 'Could not copy automatically.');
+  }
+}
 
-      if (tiedTop.length > 1) {
-        const tiedNames = tiedTop.map(t => t.cls.name).join(' / ');
-        tieBadge.classList.remove('hidden');
-        tieBadge.querySelector('span').textContent = `Tied Match: ${tiedNames}`;
-      } else {
-        tieBadge.classList.add('hidden');
-      }
+/* =========================================================
+   EVENT LISTENERS
+========================================================= */
 
-      resultIconWrap.innerHTML = winner.cls.icon;
-      resultClassName.textContent = winner.cls.name;
-      resultTagline.textContent = `${winner.cls.tagline} • ${winner.cls.gear}`;
-      resultSummary.textContent = winner.cls.summary;
+document.querySelectorAll('[data-mode]').forEach(button => {
+  button.addEventListener('click', () => {
+    selectMode(button.dataset.mode);
+  });
+});
 
-      resultStrengths.innerHTML = winner.cls.strengths.map(s => `
-        <div class="bg-iron-850 border border-iron-700/80 rounded-lg p-3">
-          <div class="text-[11px] uppercase tracking-wider text-gold-400 font-semibold mb-0.5">${s.label}</div>
-          <div class="text-xs text-zinc-300 leading-relaxed">${s.text}</div>
-        </div>
-      `).join('');
+$('startQuizBtn').addEventListener('click', () => {
+  resetQuiz(false);
+});
 
-      runnerUpLabel.textContent = runnerUp.score > 0
-        ? `Runner-up: ${runnerUp.cls.name} (${runnerUp.pct}%)`
-        : 'All-in match!';
+$('brandResetBtn').addEventListener('click', () => {
+  resetQuiz(true);
+});
 
-      breakdownBars.innerHTML = ranked.map(item => `
-        <div>
-          <div class="flex items-center justify-between text-xs mb-1">
-            <span class="font-semibold ${item.score === topScore ? 'text-gold-300' : 'text-zinc-300'}">
-              ${item.cls.name}
-              <span class="text-zinc-500 font-normal">(${item.score}/${QUESTIONS.length})</span>
-            </span>
-            <span class="font-semibold ${item.score === topScore ? 'text-gold-400' : 'text-zinc-400'}">${item.pct}%</span>
-          </div>
-          <div class="w-full h-2.5 bg-iron-950 rounded-full overflow-hidden border border-iron-700/80">
-            <div class="bar-fill h-full rounded-full bg-gradient-to-r ${item.cls.barClass}" style="width: 0%" data-target="${item.pct}%"></div>
-          </div>
-        </div>
-      `).join('');
+$('retakeBtn').addEventListener('click', () => {
+  resetQuiz(false);
+});
 
-      // Discord copy string
-      if (tiedTop.length > 1) {
-        lastDiscordSnippet = `I got a tie between **${winner.cls.name}** and **${runnerUp.cls.name}** (${winner.pct}% each) on the 4Prestige Class Finder!`;
-      } else if (runnerUp.score > 0) {
-        lastDiscordSnippet = `I got **${winner.cls.name}** (${winner.cls.tagline}) on the 4Prestige Class Finder! Runner-up: **${runnerUp.cls.name}** (${runnerUp.pct}%).`;
-      } else {
-        lastDiscordSnippet = `I got a 100% match for **${winner.cls.name}** (${winner.cls.tagline}) on the 4Prestige Class Finder!`;
-      }
+$('backBtn').addEventListener('click', goBack);
+$('nextBtn').addEventListener('click', goNext);
 
-      switchScreen('results');
+$('copyDiscordBtn').addEventListener('click', copyDiscordResult);
 
-      // Trigger animated bars
-      requestAnimationFrame(() => {
-        setTimeout(() => {
-          breakdownBars.querySelectorAll('[data-target]').forEach(el => {
-            el.style.width = el.getAttribute('data-target');
-          });
-        }, 60);
-      });
-    }
+$('openBrowseBtn').addEventListener('click', () => {
+  browseModal.classList.remove('hidden');
+});
 
-    function resetQuiz(toStart = false) {
-      clearTimeout(autoAdvanceTimer);
-      currentQuestionIndex = 0;
-      answers = Array(QUESTIONS.length).fill(null);
-      if (toStart) {
-        switchScreen('start');
-      } else {
-        switchScreen('quiz');
-        renderQuestion();
-      }
-    }
+$('closeBrowseBtn').addEventListener('click', () => {
+  browseModal.classList.add('hidden');
+});
 
-    // Event Listeners
-    startQuizBtn.addEventListener('click', () => resetQuiz(false));
-    brandResetBtn.addEventListener('click', () => resetQuiz(true));
-    retakeBtn.addEventListener('click', () => resetQuiz(false));
-    backBtn.addEventListener('click', goBack);
-    nextBtn.addEventListener('click', goNext);
-    copyDiscordBtn.addEventListener('click', () => copyTextToClipboard(lastDiscordSnippet));
+browseModal.addEventListener('click', event => {
+  if (event.target === browseModal) {
+    browseModal.classList.add('hidden');
+  }
+});
 
-    openBrowseBtn.addEventListener('click', () => browseModal.classList.remove('hidden'));
-    closeBrowseBtn.addEventListener('click', () => browseModal.classList.add('hidden'));
-    browseModal.addEventListener('click', (e) => {
-      if (e.target === browseModal) browseModal.classList.add('hidden');
-    });
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && !browseModal.classList.contains('hidden')) {
+    browseModal.classList.add('hidden');
+    return;
+  }
 
-    // Keyboard Support (1-6 or A-F, Enter, Backspace, Escape)
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && !browseModal.classList.contains('hidden')) {
-        browseModal.classList.add('hidden');
-        return;
-      }
+  if (
+    quizScreen.classList.contains('hidden') ||
+    !browseModal.classList.contains('hidden')
+  ) {
+    return;
+  }
 
-      if (currentScreen !== 'quiz') return;
-      if (!browseModal.classList.contains('hidden')) return;
+  const key = event.key.toUpperCase();
 
-      const key = e.key.toUpperCase();
-      if (CLASS_KEYS.includes(key)) {
-        selectChoice(key, true);
-      } else if (['1', '2', '3', '4', '5', '6'].includes(e.key)) {
-        const mapped = CLASS_KEYS[parseInt(e.key, 10) - 1];
-        selectChoice(mapped, true);
-      } else if (e.key === 'Enter' && answers[currentQuestionIndex] !== null) {
-        goNext();
-      } else if (e.key === 'ArrowLeft') {
-        goBack();
-      }
-    });
+  if (CLASS_KEYS.includes(key)) {
+    selectChoice(CLASS_KEYS.indexOf(key), true);
+  } else if (['1','2','3','4','5','6'].includes(event.key)) {
+    selectChoice(Number(event.key) - 1, true);
+  } else if (event.key === 'Enter' && answers[currentQuestionIndex] !== null) {
+    goNext();
+  } else if (event.key === 'ArrowLeft') {
+    goBack();
+  }
+});
 
-    // Initialize
-    renderStartBadges();
-    renderBrowseModal();
-  </script>
+/* =========================================================
+   INITIALIZATION
+========================================================= */
+
+renderStartBadges();
+renderBrowseModal();
+selectMode('medium');
+
+</script>
 </body>
 </html>
